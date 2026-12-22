@@ -2,6 +2,14 @@
 #page-header:before {
   background: transparent !important;
 }
+#page-header #site-title,
+#page-header #post-info .post-title {
+  text-shadow: 0 0 1px rgba(4,10,18,0.96), 0 0 5px rgba(4,10,18,0.82), 0 2px 12px rgba(4,10,18,0.62);
+}
+#page-header #site-subtitle,
+#page-header #subtitle {
+  text-shadow: 0 0 1px rgba(4,10,18,0.95), 0 0 4px rgba(4,10,18,0.82), 0 1px 10px rgba(4,10,18,0.62);
+}
 #page-header.post-bg,
 #page-header.not-home-page {
   height: 280px !important;
@@ -22,6 +30,36 @@
   #page-header #page-site-info {
     top: 100px !important;
   }
+}
+#local-search .search-dialog {
+  background: var(--card-bg);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+#local-search .search-dialog .local-search-box input {
+  background: transparent;
+}
+#local-search .search-dialog hr {
+  width: 100%;
+  height: 1px;
+  margin: 20px auto;
+  border: 0;
+  background: rgba(57,197,187,0.38);
+}
+#local-search .search-dialog hr:before {
+  display: none;
+  content: none;
+}
+#post > hr.custom-hr {
+  width: 100%;
+  height: 1px;
+  margin: 40px auto;
+  border: 0;
+  background: rgba(57,197,187,0.28);
+}
+#post > hr.custom-hr:before {
+  display: none;
+  content: none;
 }
 .top-img {
   height: 250px;

@@ -1,0 +1,108 @@
+/*
+ * 暗色模式：降低青绿色主题色与品牌图标的视觉亮度。
+ * 前景强调色兼顾深色背景上的可读性；填充色略深，保证白色文字仍有足够对比度。
+ */
+[data-theme='dark'] {
+  --dark-accent: #2b9f97;
+  --dark-accent-fill: #237d78;
+  --dark-accent-line: rgba(43, 159, 151, .5);
+}
+
+/* 文章内图片比主题默认的 0.8 更柔和，避免浅色插画在暗色页面上刺眼 */
+[data-theme='dark'] #article-container img {
+  filter: brightness(.68);
+}
+
+/* 主题色文字、图标、边框与悬停态 */
+[data-theme='dark'] a:hover,
+[data-theme='dark'] #article-container .highlight-tools .copy-button:hover,
+[data-theme='dark'] .article-sort-item-title:hover,
+[data-theme='dark'] .category-lists .category-list a:hover,
+[data-theme='dark'] #recent-posts > .recent-post-item > .recent-post-info > .article-title:hover,
+[data-theme='dark'] #recent-posts > .recent-post-item > .recent-post-info > .article-meta-wrap a:hover,
+[data-theme='dark'] .tag-cloud-list a:hover,
+[data-theme='dark'] #aside-content .card-tag-cloud a:hover,
+[data-theme='dark'] #aside-content .aside-list > .aside-list-item .content > .comment:hover,
+[data-theme='dark'] #aside-content #card-toc .toc-content .toc-link:hover,
+[data-theme='dark'] .site-data > a:hover div,
+[data-theme='dark'] #page-header.nav-fixed #nav #blog-info:hover,
+[data-theme='dark'] #page-header.nav-fixed #nav #toggle-menu:hover,
+[data-theme='dark'] #post-info #post-meta a:hover,
+[data-theme='dark'] #post .tag_share .post-meta__tags,
+[data-theme='dark'] #post .post-copyright::before,
+[data-theme='dark'] #post .post-copyright .post-copyright-meta,
+[data-theme='dark'] #article-container .tabs > .tab-to-top button:hover,
+[data-theme='dark'] .search-dialog .search-nav,
+[data-theme='dark'] .search-dialog .search-nav .search-close-button:hover,
+[data-theme='dark'] #local-search .search-dialog .local-search-hit-item a:hover {
+  color: var(--dark-accent);
+}
+
+[data-theme='dark'] .category-lists ul li::before,
+[data-theme='dark'] .article-sort-title::before,
+[data-theme='dark'] .article-sort-item::before,
+[data-theme='dark'] .article-sort-item.year:hover::before,
+[data-theme='dark'] #post .tag_share .post-meta__tags,
+[data-theme='dark'] #local-search .search-dialog .local-search-box input,
+[data-theme='dark'] #local-search .search-dialog .local-search-hit-item::before,
+[data-theme='dark'] #local-search .search-dialog .local-search-hit-item:hover::before {
+  border-color: var(--dark-accent);
+}
+
+[data-theme='dark'] #article-container .tabs > .nav-tabs > .tab.active {
+  border-top-color: var(--dark-accent);
+}
+
+[data-theme='dark'] #article-container .timeline {
+  --timeline-color: var(--dark-accent);
+  border-left-color: var(--dark-accent);
+}
+
+/* 主题色填充区域使用更深的青绿，保持白字对比度 */
+[data-theme='dark'] ::selection {
+  background: rgba(35, 125, 120, .88);
+  color: #f2fbfa;
+}
+
+[data-theme='dark'] #aside-content #card-toc .toc-content .toc-link.active {
+  background: var(--dark-accent-fill);
+  color: #f3fbfa;
+}
+
+[data-theme='dark'] #pagination .page-number.current,
+[data-theme='dark'] #post .tag_share .post-meta__tags:hover,
+[data-theme='dark'] .hide-block > .hide-button {
+  background: var(--dark-accent-fill);
+  color: #f3fbfa;
+}
+
+[data-theme='dark'] #local-search .search-dialog hr,
+[data-theme='dark'] #post > hr.custom-hr {
+  background: var(--dark-accent-line);
+}
+
+[data-theme='dark'] #waline-wrap {
+  --waline-theme-color: var(--dark-accent);
+}
+
+/* 分享与个人社交图标：保留品牌辨识度，但降低彩色 logo 的亮度 */
+[data-theme='dark'] .social-share-icon {
+  filter: brightness(.72) saturate(.82);
+  transition: filter .2s ease;
+}
+
+[data-theme='dark'] .social-share-icon:hover {
+  filter: brightness(.88) saturate(.9);
+}
+
+[data-theme='dark'] .card-info-social-icons .social-icon i,
+[data-theme='dark'] #site_social_icons .social-icon i {
+  filter: brightness(.72) saturate(.8);
+}
+
+/* GitHub 原色在深色卡片上过暗，改为低饱和的中性灰；其余彩色图标做压暗处理 */
+[data-theme='dark'] .card-info-social-icons .social-icon i.fa-github,
+[data-theme='dark'] #site_social_icons .social-icon i.fa-github {
+  color: #98a2ae !important;
+  filter: none;
+}

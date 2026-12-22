@@ -1,0 +1,13 @@
+/* 半透明卡片与浮层共用同一背景变量，并分别适配明暗主题 */
+:root {
+  --card-bg: rgba(255, 255, 255, .8);
+}
+
+[data-theme='dark'] {
+  --card-bg: rgba(18, 18, 18, .82);
+}
+
+/* 页脚保持通透，让背景图连续显示 */
+#footer {
+  background: transparent;
+}
